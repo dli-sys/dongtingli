@@ -51,10 +51,86 @@
         <li><span>Funding</span>ONR DURIP instrumentation award, $201,232 (N00014-23-1-2169)</li>
         <li><span>Period</span>Aug 2023 – Dec 2024</li>
         <li><span>My role</span>Design, procurement, integration, and commissioning</li>
-        <li><span>Setup</span>Water tank, robot arm, sandbox, and camera stations</li>
+        <li><span>Setup</span>UR16e robot arm, water tank, sand bed, and underwater and in-air motion capture</li>
         <li><span>Impact</span>Modular experimental infrastructure supporting more than 20 publications across both laboratories</li>
       </ul>
     </div>
+
+    <div class="detail__cols reveal">
+      <div>
+        <p class="eyebrow">Equipment</p>
+        <ul class="detail__list">
+          <li><b>UR16e robot arm</b><span>Universal Robots collaborative arm</span></li>
+          <li><b>NI DAQ</b><span>National Instruments data acquisition</span></li>
+          <li><b>Qualisys motion capture</b><span>Underwater tracking</span></li>
+          <li><b>OptiTrack motion capture</b><span>In-air tracking</span></li>
+          <li><b>Water tank</b><span>Swimming and underwater experiments</span></li>
+          <li><b>Sand bed</b><span>Granular-media experiments</span></li>
+          <li><b>Supporting hardware</b><span>Fixtures, mounts, and miscellaneous items</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eyebrow">Features</p>
+        <ul class="detail__list">
+          <li><b>Modular connections</b><span>Tank, benches, and instruments connect and reconnect as an experiment needs.</span></li>
+          <li><b>Multiple configurations</b><span>The robot arm can be mounted in different positions, and the benches roll on wheels, so the layout changes between experiments.</span></li>
+          <li><b>Modular modification</b><span>The system itself can be modified: components are added, swapped, or rebuilt as research needs change.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="configs reveal">
+      <p class="eyebrow">Sample configurations</p>
+      <p class="configs__intro">The same bench, arm, tank, and sandbox rearranged for different experiments. Each layout shows the station and a close-up of the paddle drag.</p>
+      <p class="detail__note">All images on this page are renders of the CAD model. I would like to show you real photos, but the lab is just too messy right now. I might take a picture later.</p>
+      <div class="configs__grid">
+        <figure class="config">
+          <div class="config__media"><img src="assets/durip/configs/end.jpg" data-layout="assets/durip/configs/end.jpg" data-detail="assets/durip/configs/end-detail.jpg" alt="End-on water tow: station layout" loading="lazy" /></div>
+          <figcaption>
+            <div class="config__top"><h3 class="config__title">End-on water tow</h3><span class="config__medium">Water</span></div>
+            <p>The arm reaches over the short end of the tank and tows the paddle just inside the camera rail.</p>
+            <div class="seg seg--sm" role="group" aria-label="End-on water tow view"><button data-view="layout" aria-pressed="true">Layout</button><button data-view="detail" aria-pressed="false">Drag detail</button></div>
+          </figcaption>
+        </figure>
+        <figure class="config">
+          <div class="config__media"><img src="assets/durip/configs/front.jpg" data-layout="assets/durip/configs/front.jpg" data-detail="assets/durip/configs/front-detail.jpg" alt="Front sand drag: station layout" loading="lazy" /></div>
+          <figcaption>
+            <div class="config__top"><h3 class="config__title">Front sand drag</h3><span class="config__medium">Sand</span></div>
+            <p>The sandbox table sits directly in front of the bench. The paddle cuts a groove across the sand.</p>
+            <div class="seg seg--sm" role="group" aria-label="Front sand drag view"><button data-view="layout" aria-pressed="true">Layout</button><button data-view="detail" aria-pressed="false">Drag detail</button></div>
+          </figcaption>
+        </figure>
+        <figure class="config">
+          <div class="config__media"><img src="assets/durip/configs/side.jpg" data-layout="assets/durip/configs/side.jpg" data-detail="assets/durip/configs/side-detail.jpg" alt="Long-side water tow: station layout" loading="lazy" /></div>
+          <figcaption>
+            <div class="config__top"><h3 class="config__title">Long-side water tow</h3><span class="config__medium">Water</span></div>
+            <p>The bench sits along the long side of the tank. The paddle travels parallel to that edge between the camera rails.</p>
+            <div class="seg seg--sm" role="group" aria-label="Long-side water tow view"><button data-view="layout" aria-pressed="true">Layout</button><button data-view="detail" aria-pressed="false">Drag detail</button></div>
+          </figcaption>
+        </figure>
+        <figure class="config">
+          <div class="config__media"><img src="assets/durip/configs/wall.jpg" data-layout="assets/durip/configs/wall.jpg" data-detail="assets/durip/configs/wall-detail.jpg" alt="Wall-mounted water drag: station layout" loading="lazy" /></div>
+          <figcaption>
+            <div class="config__top"><h3 class="config__title">Wall-mounted water drag</h3><span class="config__medium">Water</span></div>
+            <p>The arm mounts on the vertical plate and draws the paddle from the near edge toward the center of the tank.</p>
+            <div class="seg seg--sm" role="group" aria-label="Wall-mounted water drag view"><button data-view="layout" aria-pressed="true">Layout</button><button data-view="detail" aria-pressed="false">Drag detail</button></div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <script>
+    [].forEach.call(document.querySelectorAll(".config"), function (card) {
+      var img = card.querySelector("img"), btns = card.querySelectorAll("[data-view]");
+      [].forEach.call(btns, function (b) {
+        b.onclick = function () {
+          var detail = b.dataset.view === "detail";
+          img.src = detail ? img.dataset.detail : img.dataset.layout;
+          img.alt = img.alt.split(":")[0] + (detail ? ": paddle and robot detail" : ": station layout");
+          [].forEach.call(btns, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        };
+      });
+    });
+    </script>
 
     <div class="tour reveal">
       <div class="tour__bar">

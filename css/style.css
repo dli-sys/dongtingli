@@ -608,3 +608,26 @@ a.project__media { display: block; }
   .tour__legend { border-radius: 12px; }
   .tour__thumbs { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
 }
+.detail__cols { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); margin-bottom: clamp(2.5rem, 5vw, 3.5rem); max-width: 60rem; }
+.detail__list { list-style: none; margin: 0; padding: 0; }
+.detail__list li { display: grid; gap: 0.1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--line-soft); }
+.detail__list li:first-child { border-top: 1px solid var(--line-soft); }
+.detail__list b { color: var(--ink); font-weight: 600; }
+.detail__list span { color: var(--ink-soft); font-size: 0.95rem; }
+@media (max-width: 720px) { .detail__cols { grid-template-columns: 1fr; } }
+/* Sample configurations */
+.configs { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.configs__intro { color: var(--ink-soft); margin-bottom: 1.4rem; }
+.configs__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.4rem, 3vw, 2.2rem); }
+.config { margin: 0; display: flex; flex-direction: column; }
+.config__media { border-radius: 4px; overflow: hidden; border: 1px solid var(--line); background: var(--sand); box-shadow: 0 24px 50px -34px var(--shadow); }
+.config__media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.config figcaption { padding-top: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.config figcaption p { margin: 0; color: var(--ink-soft); font-size: 0.96rem; }
+.config__top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.config__title { font-size: clamp(1.2rem, 1.8vw, 1.4rem); }
+.config__medium { font-family: var(--f-mono); font-size: 0.72rem; color: var(--ink-soft); border: 1px solid var(--line); border-radius: 100px; padding: 0.2rem 0.65rem; white-space: nowrap; }
+.config .seg { align-self: flex-start; margin-top: auto; }
+.seg--sm button { min-height: 34px; padding: 0.4rem 0.85rem; font-size: 0.72rem; }
+@media (max-width: 720px) { .configs__grid { grid-template-columns: 1fr; } .seg--sm button { min-height: 40px; } }
+.detail__note { margin: -0.4rem 0 1.4rem; padding: 0.7rem 1rem; max-width: 60rem; background: var(--mist); border-left: 3px solid var(--indigo); border-radius: 0 6px 6px 0; color: var(--ink-soft); font-size: 0.95rem; }
