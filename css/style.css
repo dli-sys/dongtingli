@@ -631,3 +631,6 @@ a.project__media { display: block; }
 .seg--sm button { min-height: 34px; padding: 0.4rem 0.85rem; font-size: 0.72rem; }
 @media (max-width: 720px) { .configs__grid { grid-template-columns: 1fr; } .seg--sm button { min-height: 40px; } }
 .detail__note { margin: -0.4rem 0 1.4rem; padding: 0.7rem 1rem; max-width: 60rem; background: var(--mist); border-left: 3px solid var(--indigo); border-radius: 0 6px 6px 0; color: var(--ink-soft); font-size: 0.95rem; }
+.config__media video { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #000; }
+.config__media video[hidden], .config__media img[hidden] { display: none; }
+.config .seg { flex-wrap: wrap; }
