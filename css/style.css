@@ -522,3 +522,89 @@ em { font-style: italic; }
   font-size: 0.98rem; color: var(--ink-soft);
 }
 .hero__market strong { color: var(--ink); }
+
+/* =========================================================================
+   Project detail page (MOSoRo / DURIP)
+   ========================================================================= */
+.crumb { margin: 0 0 1.4rem; }
+.project__back {
+  font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.02em; text-decoration: none;
+  color: var(--indigo); display: inline-flex; gap: 0.4rem; align-items: center; transition: color 0.2s;
+}
+.project__back::before { content: "←"; transition: transform 0.25s var(--ease); }
+.project__back:hover { color: var(--gold-ink); }
+.project__back:hover::before { transform: translateX(-4px); }
+a.project__media { display: block; }
+.project__titlelink { color: inherit; text-decoration: none; transition: color 0.2s; }
+.project__titlelink:hover { color: var(--indigo); }
+.detail__facts { list-style: none; margin: 0 0 clamp(2rem, 4vw, 3rem); padding: 0; display: grid; gap: 0; max-width: 60rem; }
+.detail__facts li {
+  display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line-soft); color: var(--ink-soft);
+}
+.detail__facts li:first-child { border-top: 1px solid var(--line-soft); }
+.detail__facts span { font-family: var(--f-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--graphite); padding-top: 0.2rem; }
+@media (max-width: 560px) { .detail__facts li { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* Native render gallery and 3D model */
+.tour { margin-top: 0.5rem; }
+.tour__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-bottom: 1rem; }
+.tour__hint { margin: 0; color: var(--graphite); font-size: 0.95rem; }
+.seg { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--line); border-radius: 100px; background: var(--sand); }
+.seg button {
+  font-family: var(--f-mono); font-size: 0.76rem; letter-spacing: 0.04em; color: var(--ink-soft);
+  background: none; border: 0; border-radius: 100px; padding: 0.55rem 1.05rem; min-height: 40px; cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.seg button:hover { color: var(--indigo); }
+.seg button[aria-pressed="true"] { background: var(--paper); color: var(--indigo); box-shadow: 0 1px 0 var(--line), 0 6px 14px -10px var(--shadow); }
+.seg button:disabled { opacity: 0.45; cursor: not-allowed; }
+.tour__stage {
+  position: relative; overflow: hidden; aspect-ratio: 16 / 10; max-height: 78vh; width: 100%;
+  background: var(--sand); border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 24px 50px -34px var(--shadow);
+}
+.tour__render { margin: 0; position: absolute; inset: 0; display: grid; place-items: center; }
+.tour__render img { width: 100%; height: 100%; object-fit: contain; }
+.tour__render[hidden] { display: none; }
+.tour__stage canvas { display: block; width: 100%; height: 100%; cursor: grab; outline: none; }
+.tour__stage canvas:active { cursor: grabbing; }
+.tour__stage.gallery canvas, .tour__stage.gallery .only3d { display: none; }
+.tour__legend {
+  position: absolute; left: 1rem; top: 1rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; max-width: calc(100% - 2rem);
+  padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: 100px; background: var(--nav-bg);
+  backdrop-filter: blur(8px); font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink-soft);
+}
+.tour__legend label { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; }
+.tour__legend input { accent-color: var(--indigo); width: 15px; height: 15px; margin: 0; }
+.tour__usage { position: absolute; left: 1rem; bottom: 0.8rem; margin: 0; font-family: var(--f-mono); font-size: 0.75rem; color: var(--graphite); pointer-events: none; }
+.tour__reset {
+  position: absolute; right: 1rem; bottom: 0.8rem; font-family: var(--f-mono); font-size: 0.75rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 100px; padding: 0.5rem 0.95rem; min-height: 40px; cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.tour__reset:hover { color: var(--indigo); border-color: var(--indigo); }
+.tour__msg { position: absolute; inset: auto 0 50%; margin: 0; text-align: center; font-family: var(--f-mono); font-size: 0.8rem; color: var(--graphite); pointer-events: none; }
+.tour__msg[hidden] { display: none; }
+.tour__cap { margin: 0.8rem 0 0; color: var(--graphite); font-size: 0.92rem; }
+.tour__cap[hidden], .tour__thumbs[hidden] { display: none; }
+.tour__thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 0.8rem; margin-top: 1.2rem; }
+.tour__thumb {
+  display: grid; gap: 0.4rem; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--ink-soft);
+}
+.tour__thumb img {
+  width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; border: 1px solid var(--line);
+  opacity: 0.78; transition: opacity 0.2s, outline-color 0.2s; outline: 2px solid transparent; outline-offset: 2px;
+}
+.tour__thumb:hover img { opacity: 1; }
+.tour__thumb:hover { color: var(--indigo); }
+.tour__thumb[aria-pressed="true"] { color: var(--indigo); }
+.tour__thumb[aria-pressed="true"] img { opacity: 1; outline-color: var(--indigo); }
+@media (max-width: 680px) {
+  .tour__stage { aspect-ratio: 1 / 1; max-height: 80vh; }
+  .tour__stage.gallery { aspect-ratio: 16 / 11; }
+  .tour__usage { display: none !important; }
+  .tour__legend { border-radius: 12px; }
+  .tour__thumbs { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+}
